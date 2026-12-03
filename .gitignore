@@ -1,0 +1,8 @@
+# signing keys never go in the repo
+*.jks
+*.keystore
+out/
+*.apk
+*.local.md
+disabled_packages.txt
+*.idsig
