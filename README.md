@@ -102,6 +102,25 @@ That's it. It starts on its own after reboots from now on.
 adb uninstall com.local.earcfix.cts
 ```
 
+## Optional: keep the TV offline without "No internet" warnings
+
+If you put the TV on a network with no internet access (recommended: no telemetry, ads or
+surprise firmware updates), Android TV complains that the network has no internet. Since v1.3
+the app also runs a tiny server on the TV at `127.0.0.1:8204` that answers Android's internet
+check with the expected `204 No Content`. To use it, point the check at the app:
+
+```sh
+U=http://127.0.0.1:8204/generate_204
+adb shell settings put global captive_portal_use_https 0
+for k in captive_portal_http_url captive_portal_https_url captive_portal_fallback_url captive_portal_other_fallback_urls; do
+  adb shell settings put global $k $U
+done
+```
+
+Reconnect Wi-Fi (or reboot) and the network shows as connected. Nothing actually reaches the
+internet; only the status check is answered locally. To undo it, run
+`adb shell settings delete global <key>` for each of the five keys above.
+
 ## Why the weird package name (`…earcfix.cts`)?
 
 TCL ships an app-startup blocker ("TclAppBoot") that stops sideloaded apps from starting at boot.
