@@ -145,6 +145,19 @@ export ANDROID_HOME=~/Android/Sdk
 Updating an installed copy requires the same signing key. If you build your own, uninstall the
 release version first.
 
+## Credits & related work
+
+- **[hemmachat/earc-audio-fix-for-tcl](https://github.com/hemmachat/earc-audio-fix-for-tcl)**: the
+  project that showed TCL's eARC handling could be fixed from a plain Android TV app, and the
+  starting point for this investigation. It targets a *different* eARC bug, on MediaTek-based TCLs
+  (e.g. C7K): sound drops out when a TrueHD/DTS film starts. It fixes that by re-opening the HDMI
+  input over a loopback ADB connection. If that's your symptom, use that app, not this one.
+- **[r/tcltvs thread on eARC audio problems](https://www.reddit.com/r/tcltvs/comments/1ruqcgt/has_anybody_ever_figured_out_a_definite_fix_for/)**:
+  other owners describing the same "everything is stereo on eARC" problem, which confirmed it
+  wasn't just my setup.
+- **[jadx](https://github.com/skylot/jadx)**: used to read TCL's system framework, which is how the
+  empty-SAD bug and the app-startup blocker's `cts` exemption were found.
+
 ## Disclaimer
 
 This works around a firmware bug. A TCL update could fix the bug (then the app is just
