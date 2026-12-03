@@ -19,6 +19,7 @@ public class FixService extends Service {
 
     Handler h;
     AudioManager am;
+    CheckServer checkServer;
 
     final Runnable periodic = new Runnable() { public void run() { tryApply("periodic"); h.postDelayed(this, PERIOD); } };
 
@@ -41,6 +42,8 @@ public class FixService extends Service {
         Notification n = new Notification.Builder(this, "fix").setContentTitle("eARC Atmos fix active")
             .setSmallIcon(android.R.drawable.ic_lock_silent_mode_off).build();
         startForeground(1, n);
+        checkServer = new CheckServer();
+        checkServer.start();
         am.registerAudioDeviceCallback(cb, h);
         IntentFilter f = new IntentFilter(Intent.ACTION_SCREEN_ON);
         f.addAction(Intent.ACTION_USER_PRESENT);
@@ -83,6 +86,7 @@ public class FixService extends Service {
         am.unregisterAudioDeviceCallback(cb);
         unregisterReceiver(screen);
         h.removeCallbacksAndMessages(null);
+        if (checkServer != null) checkServer.close();
         super.onDestroy();
     }
 
